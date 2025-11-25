@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Car Adviser
 
-## Getting Started
+Jednoduchá Next.js aplikace, která pomáhá uživatelům najít ideální auto na základě jejich preferencí.
 
-First, run the development server:
+## 🚗 Funkcionality
+
+- **Interaktivní dotazník** - Série otázek ve formě slidů
+- **Personalizované doporučení** - Algoritmus vybírá auta podle odpovědí
+- **Databáze aut** - Seznam českého trhu s různými kategoriemi
+- **Responsivní design** - Funguje na všech zařízeních
+
+## 🛠️ Technologie
+
+- **Next.js 14** s App Router
+- **TypeScript** pro type safety
+- **Tailwind CSS** pro styling
+- **React Hooks** pro state management
+
+## 🚀 Spuštění projektu
+
+### Vývojové prostředí
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Aplikace bude dostupná na [http://localhost:3000](http://localhost:3000)
+
+### Production build
+```bash
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Struktura projektu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/                 # Next.js App Router stránky
+│   └── page.tsx        # Hlavní stránka
+├── components/         # React komponenty
+│   ├── CarAdvisor.tsx  # Hlavní komponenta aplikace
+│   ├── QuestionSlide.tsx # Komponenta pro otázky
+│   ├── ResultsSlide.tsx  # Komponenta pro výsledky
+│   └── ProgressBar.tsx   # Indikátor postupu
+├── data/               # Datové soubory
+│   ├── cars.ts         # Seznam dostupných aut
+│   └── questions.ts    # Definice otázek
+├── lib/                # Utility funkce
+│   └── recommendation.ts # Algoritmus doporučování
+└── types/              # TypeScript typy
+    └── index.ts        # Definice typů
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🎯 Jak to funguje
 
-## Learn More
+1. **Otázky**: Uživatel postupně odpovídá na otázky o svých preferencích
+2. **Skórování**: Každé auto dostane skóre na základě shody s preferencemi
+3. **Doporučení**: Top 3 auta s nejvyšším skóre a zdůvodnění
 
-To learn more about Next.js, take a look at the following resources:
+## 🚙 Kategorie otázek
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Počet míst** - Kolik lidí potřebujete vozit
+- **Typ auta** - Hatchback, SUV, sedan, atd.
+- **Rozpočet** - Od budget po luxury kategorie
+- **Pohon** - Benzín, diesel, hybrid, elektro
+- **Použití** - Město, dálnice, rodina, business
+- **Zkušenosti** - Začátečník vs. zkušený řidič
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vytvořeno pomocí [Next.js](https://nextjs.org/) a [Tailwind CSS](https://tailwindcss.com/)
